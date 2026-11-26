@@ -1455,6 +1455,31 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
 .trp.dlgmode .dlg{flex:1 1 auto;min-height:0}
 .trp.dlgmode .dlg-log{flex:1 1 auto;min-height:90px;max-height:none}
 .trp.dlgmode textarea{min-height:72px}
+/* «Диалог»: я — жёлтый справа, друг — синий слева; поле ввода в цвет того, кто пишет */
+.dlg-who button{display:flex;align-items:center;justify-content:center;gap:8px}
+.dlg-who button::before{content:"";width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--safelight)}
+#dlgFriend::before{background:#5B9BFF}
+#dlgFriend[aria-pressed=true]{background:#2F6FDB;border-color:#2F6FDB;color:#FFFFFF}
+.dlg-who button[aria-pressed=true]::before{background:currentColor}
+.dlg-tag{font:700 10px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--safelight);padding:0 4px}
+.dlg-m.fr .dlg-tag{color:#7DB0FF}
+.dlg-m.me .dlg-b{box-shadow:inset -3px 0 0 var(--safelight)}
+.dlg-m.fr .dlg-b{background:#17243A;border-color:#2C4A78;color:#EAF1FF}
+.dlg-m .dlg-src{padding:0 4px}
+.trp.dlgmode.who-me textarea{border-color:var(--safelight);box-shadow:inset 3px 0 0 var(--safelight)}
+.trp.dlgmode.who-fr textarea{border-color:#5B9BFF;box-shadow:inset 3px 0 0 #5B9BFF}
+.trp.dlgmode.who-me .trp-lbl>[data-t="tr_src"]{color:var(--safelight);font-weight:700}
+.trp.dlgmode.who-fr .trp-lbl>[data-t="tr_src"]{color:#7DB0FF;font-weight:700}
+.dlg-ask{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid #FF9F43;border-radius:3px;background:#2A1D12;
+  color:var(--paper);font-size:12px;line-height:1.5}
+.dlg-ask[hidden]{display:none}
+.dlg-ask div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dlg-ask button{min-height:40px;border:1px solid var(--edge);border-radius:3px;background:#191211;color:var(--paper);
+  font:11px var(--ui);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.dlg-ask button.y{background:var(--safelight);border-color:var(--safelight);color:#1A1109;font-weight:700}
+.dlg-ask.to-fr button.y{background:#2F6FDB;border-color:#2F6FDB;color:#FFFFFF}
+.bar #trGo.dlg-me{background:var(--safelight);border-color:var(--safelight);color:#1A1109;font-weight:700}
+.bar #trGo.dlg-fr{background:#2F6FDB;border-color:#2F6FDB;color:#FFFFFF;font-weight:700}
 
 /* ══════════ QR: на весь экран и стереть ══════════ */
 .stage.col{flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}
@@ -1696,6 +1721,25 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
 .f2-info.good{color:#A8D99C}
 
 .trp-photo+.trp-photo{margin-left:6px}
+/* «Перевод видео» временно выключен — вернуть: убрать строку ниже и GUIDE_HIDE в инструкции */
+label[for="vdFile"]{display:none!important}
+/* маленькие «?» у функций — снизу одна инструкция только про эту кнопку */
+.ghint{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;margin-left:6px;
+  box-sizing:border-box;border:1px solid var(--safelight);border-radius:50%;background:#191211;color:var(--safelight);
+  font:700 11px/1 var(--ui);letter-spacing:0;text-transform:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.ghint::before{content:"";position:absolute;inset:-9px}
+.ghint:active{background:var(--safelight);color:#1A1109}
+.ghint-host{position:relative;overflow:visible}
+.ghint.cor{position:absolute;top:-7px;right:-6px;margin:0;width:17px;height:17px;font-size:10px;z-index:2;box-shadow:0 0 0 2px var(--ink)}
+.row-lbl .ghint,.trp-lbl .ghint{margin-right:auto;align-self:center}
+.xbtn .ghint{margin-left:2px}
+.tk-full .ghint{border-color:#1A1109;background:transparent;color:#1A1109;vertical-align:-3px}
+.guide.one .gsecs,.guide.one .gdots,.guide.one .gback{display:none}
+.gall{display:none;flex:1 1 auto;align-items:center;min-width:0;height:32px;padding:0;border:0;background:none;color:var(--safelight);
+  font:11px var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left}
+.guide.one .gall{display:flex}
+.guide.one .gdots{display:none}
+.guide.one .gbtns{padding-top:16px}
 </style>
 </head>
 <body>
@@ -1760,6 +1804,8 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
         <button type="button" id="dlgMe" aria-pressed="true" data-t="dlg_me"></button>
         <button type="button" id="dlgFriend" aria-pressed="false" data-t="dlg_friend"></button>
       </div>
+      <div class="dlg-ask" id="dlgAsk" hidden role="alert"><span id="dlgAskT"></span>
+        <div><button type="button" class="y" id="dlgAskY"></button><button type="button" id="dlgAskN"></button></div></div>
     </div>
     <div class="trp-lbl"><span data-t="tr_src"></span>
       <label class="trp-photo" for="ocFile" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span data-t="oc_btn"></span></label><label class="trp-photo" for="vdFile" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="1"></rect><path d="m16 10 5-3v10l-5-3"></path></svg><span data-t="vd_btn"></span></label>
@@ -2245,6 +2291,7 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
   <div class="gcard" id="gCard" tabindex="-1">
     <div class="ggrab" id="gGrab"><div class="grip"></div></div>
     <div class="ghead">
+      <button type="button" class="gall" id="gAll"></button>
       <div class="gsecs" id="gSecs" role="tablist"></div>
       <button type="button" class="gx" id="gClose" aria-label="Закрыть">×</button>
     </div>
@@ -5711,6 +5758,7 @@ try{ String(localStorage.getItem(GUIDE_KEY)||"").split(",").forEach(s=>{ if(GUID
 const gSecName=s=>s==="tips"?gt("tips_lbl"):t("tab_"+s);
 function guideMark(s){ guideSeen.add(s); try{ localStorage.setItem(GUIDE_KEY,[...guideSeen].join(",")); }catch(_){} }
 /* после обновления на «?» горит точка: в разделах появились новые шаги — «?» сразу открывает первый из них */
+const GUIDE_HIDE={tr:[6],tips:[10]};   // временно скрытые шаги: «Перевод видео» и «Субтитры .srt» (видео выключено)
 const GUIDE_VER="3", GUIDE_NEW={cut:4,qr:6,tr:4};    // v2 — новые шаги в разделах, v3 — раздел «Фишки»
 let guideNew=false, guidePrev=null; try{ guidePrev=localStorage.getItem("proyav.guidev"); guideNew=guidePrev!==GUIDE_VER; }catch(_){}
 function guideNewMark(){ if(!guideNew) return; guideNew=false; try{ localStorage.setItem("proyav.guidev",GUIDE_VER); }catch(_){}
@@ -6097,12 +6145,13 @@ GSCN.tips=[
 
 /* ── шторка ── */
 function renderGuide(swap){
-  const steps=gt(G.sec)||[];
+  const all=gt(G.sec)||[], hide=GUIDE_HIDE[G.sec]||[], idx=G.one!=null?[G.one]:all.map((_,k)=>k).filter(k=>hide.indexOf(k)<0), steps=idx.map(k=>all[k]);
+  el("guide").classList.toggle("one",G.one!=null); el("gAll").textContent=(GALL[L]||GALL.en)+" →";
   G.n=steps.length; if(G.i>=G.n) G.i=0; G.uid=0;
   el("gSecs").innerHTML=GUIDE_ALL.map((s,k)=>
     `<button type="button" role="tab" data-gs="${s}" aria-selected="${s===G.sec}"${s==="tips"&&!guideSeen.has(s)?' class="new"':""}><b>${k+1}</b>${gesc(gSecName(s))}</button>`).join("");
   el("gTrack").innerHTML=steps.map((st,k)=>
-    `<section class="gslide" aria-label="${k+1} / ${steps.length}"><div class="gsc" aria-hidden="true"><div class="gin s-${G.sec}${k+1}">${GSCN[G.sec][k]()}</div></div>`+
+    `<section class="gslide" aria-label="${k+1} / ${steps.length}"><div class="gsc" aria-hidden="true"><div class="gin s-${G.sec}${idx[k]+1}">${GSCN[G.sec][idx[k]]()}</div></div>`+
     `<h2 class="gtt">${gesc(st[0])}</h2><p class="gtx">${gesc(st[1])}</p></section>`).join("");
   el("gDots").innerHTML=steps.map((_,k)=>`<i data-gd="${k}"></i>`).join("");
   el("guide").setAttribute("aria-label",gt("help")+" · "+gSecName(G.sec));
@@ -6133,14 +6182,14 @@ function guideGo(i,instant){
   if(moved&&!instant) gbuzz("select");
 }
 function guideIsOpen(){ return G.open; }
-function openGuide(sec,auto){
+function openGuide(sec,auto,one){
   clearTimeout(G.timer);
-  G.sec=GUIDE_ALL.indexOf(sec)>=0?sec:"cut"; G.auto=!!auto; G.i=0;
-  if(!auto&&guideNew&&guideSeen.size){             // после обновления «?» ведёт к новому
+  G.sec=GUIDE_ALL.indexOf(sec)>=0?sec:"cut"; G.auto=!!auto; G.i=0; G.one=one==null?null:one;   /* one — показать один шаг */
+  if(G.one==null&&!auto&&guideNew&&guideSeen.size){             // после обновления «?» ведёт к новому
     if(guidePrev==="2"&&!guideSeen.has("tips")) G.sec="tips";
     else if(guideSeen.has(G.sec)&&G.sec in GUIDE_NEW) G.i=GUIDE_NEW[G.sec];
   }
-  guideMark(G.sec); guideNewMark();
+  if(G.one==null){ guideMark(G.sec); guideNewMark(); }
   const g=el("guide");
   G.open=true; g.hidden=false; el("gCard").style.transform="";
   renderGuide(false);
@@ -6166,6 +6215,7 @@ function guideAuto(tab){                          // первый раз на в
 }
 function guideLang(){
   const h=el("help"); if(h){ h.setAttribute("aria-label",gt("help")); h.title=gt("help"); }
+  hintsInit();
   if(G.open) renderGuide(false);
 }
 
@@ -6177,6 +6227,36 @@ el("gNext").addEventListener("click",()=>{
 });
 el("gBack").addEventListener("click",()=>guideGo(G.i-1));
 el("gDots").addEventListener("click",e=>{ const d=e.target.closest("[data-gd]"); if(d) guideGo(+d.dataset.gd); });
+/* ── маленькие «?» у функций: [где, раздел, шаг, как ставить] — in: в конец кнопки, after: после подписи поля, cor: в уголок ── */
+const GHINT=[["#tAuto","cut",1,"cor"],["#tWand","cut",2,"cor"],["#tErase","cut",2,"cor"],["#tRestore","cut",2,"cor"],
+  ["#tStk","cut",4,"in"],["#tClean","cut",5,"in"],["#tScan","cut",6,"in"],
+  ['.row-lbl>[data-t="bg"]',"tips",1,"after"],['.row-lbl>[data-t="tol"]',"tips",2,"after"],['.row-lbl>[data-t="tool"]',"cut",2,"after"],
+  ['.row-lbl>[data-t="mode"]',"art",1,"after"],['.row-lbl>[data-t="charset"]',"tips",4,"after"],['.row-lbl>[data-t="target"]',"art",2,"after"],
+  ["#tkFull","qr",2,"in"],['label.chip[for="fScan"]',"qr",1,"in"],
+  ['.row-lbl>[data-t="code_kind"]',"qr",5,"after"],['.row-lbl>[data-t="qw_what"]',"qr",6,"after"],
+  ['.row-lbl>[data-t="qr_style"]',"qr",7,"after"],['.row-lbl>[data-t="qr_lvl"]',"tips",7,"after"],
+  ["#trModeDlg","tr",3,"in"],['label[for="ocFile"]',"tr",5,"in"],["#trResLbl>span:first-child","tips",9,"after"],
+  ['.row-lbl>[data-t="tr_to1"]',"tr",1,"after"],['.row-lbl>[data-t="tr_sep"]',"tips",9,"after"]];
+const GALL={ru:"Вся инструкция",en:"Full guide",pl:"Cała instrukcja",de:"Ganze Anleitung",fr:"Guide complet",es:"Guía completa"};
+function hintsInit(){
+  GHINT.forEach(([sel,sec,i,how])=>{
+    if((GUIDE_HIDE[sec]||[]).indexOf(i)>=0) return;
+    const t=document.querySelector(sel); if(!t) return;
+    const has=how==="after"?(t.nextElementSibling&&t.nextElementSibling.classList.contains("ghint")):!!t.querySelector(":scope>.ghint");
+    const st=(gt(sec)||[])[i]; if(!st) return;
+    if(has){ (how==="after"?t.nextElementSibling:t.querySelector(":scope>.ghint")).title=st[0]; return; }
+    const q=document.createElement("span"); q.className="ghint"+(how==="cor"?" cor":""); q.textContent="?"; q.title=st[0];
+    q.setAttribute("aria-hidden","true"); q.dataset.gs=sec; q.dataset.gi=i;
+    const stop=e=>e.stopPropagation();
+    q.addEventListener("pointerdown",stop); q.addEventListener("mousedown",stop); q.addEventListener("touchstart",stop,{passive:true});
+    q.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); gbuzz("light"); openGuide(sec,false,i); });
+    if(how==="after") t.after(q); else { if(how==="cor") t.classList.add("ghint-host"); t.appendChild(q); }
+  });
+}
+el("gAll").addEventListener("click",()=>{                 // из одного шага — во всю инструкцию раздела, на этот же шаг
+  const k=G.one, all=gt(G.sec)||[], hide=GUIDE_HIDE[G.sec]||[], idx=all.map((_,j)=>j).filter(j=>hide.indexOf(j)<0);
+  G.one=null; G.i=Math.max(0,idx.indexOf(k)); guideMark(G.sec); gbuzz("select"); renderGuide(true);
+});
 el("gSecs").addEventListener("click",e=>{
   const b=e.target.closest("[data-gs]"); if(!b||b.dataset.gs===G.sec) return;
   G.sec=b.dataset.gs; G.i=0; guideMark(G.sec); gbuzz("select"); renderGuide(true);
@@ -6287,13 +6367,13 @@ function dlgRender(){
   }
   S.dlg.forEach(m=>{
     const w=document.createElement("div"); w.className="dlg-m "+m.w;
-    const s=document.createElement("div"); s.className="dlg-src";
-    s.textContent=t(m.w==="me"?"dlg_me_lbl":"dlg_fr_lbl")+" · "+m.src;
+    const tag=document.createElement("div"); tag.className="dlg-tag"; tag.textContent=t(m.w==="me"?"dlg_me_lbl":"dlg_fr_lbl");
+    const s=document.createElement("div"); s.className="dlg-src"; s.textContent=dx("orig")+": "+m.src;
     const b=document.createElement("div"); b.className="dlg-b"; b.textContent=m.out;
     b.tabIndex=0; b.setAttribute("role","button");
     b.addEventListener("click",()=>dlgCopy(m.out,b));
     b.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); dlgCopy(m.out,b); } });
-    w.appendChild(s); w.appendChild(b); log.appendChild(w);
+    w.appendChild(tag); w.appendChild(b); w.appendChild(s); log.appendChild(w);
   });
   log.scrollTop=log.scrollHeight;
   renderTr();
@@ -6308,6 +6388,10 @@ function dlgUI(){
   el("dlgMe").setAttribute("aria-pressed",String(S.dlgWho==="me"));
   el("dlgFriend").setAttribute("aria-pressed",String(S.dlgWho==="fr"));
   el("trIn").placeholder = !d ? t("tr_ph") : S.dlgWho==="me" ? t("dlg_ph_me") : tf("dlg_ph_fr",gLang(myLang()));
+  el("trPane").classList.toggle("who-me",d&&S.dlgWho==="me"); el("trPane").classList.toggle("who-fr",d&&S.dlgWho==="fr");
+  const lb=document.querySelector('#trPane .trp-lbl>[data-t="tr_src"]');   /* над полем — кто пишет и куда переведу */
+  if(lb) lb.textContent=!d?t("tr_src"):S.dlgWho==="me"?t("dlg_me")+" → "+dlgTargets():t("dlg_friend")+" → "+myLang().toUpperCase();
+  dlgAskHide(); dlgBar();
   if(d) dlgRender(); else renderTr();
 }
 function dlgMode(m){
@@ -6324,6 +6408,8 @@ async function dlgSend(){
   const text=el("trIn").value.replace(/\s+$/,"");
   if(!text.trim()){ say("tr_need",null,"bad"); return; }
   if(text.length>5000){ say("tr_long",null,"bad"); return; }
+  if(!S.dlgForce&&dlgAsk(text)) return;
+  S.dlgForce=false; dlgAskHide();
   S.dlgBusy=true; el("trDlg").classList.add("busy"); say("tr_working");
   const who=S.dlgWho;
   try{
@@ -6344,6 +6430,47 @@ async function dlgSend(){
   }catch(e){ say("tr_fail",null,"bad"); }
   finally{ S.dlgBusy=false; el("trDlg").classList.remove("busy"); }
 }
+/* «Диалог»: кто пишет — видно сразу; перепутал сторону — переспрошу */
+const DLGX={
+  ru:{orig:"оригинал",askFr:"Похоже, это пишешь ты: текст на твоём языке. Это твоё сообщение?",askMe:"Похоже, это ответ друга: текст не на твоём языке. Это пишет друг?",me:"Да, это я",fr:"Да, это друг",keepMe:"Нет, это я",keepFr:"Нет, это друг"},
+  en:{orig:"original",askFr:"Looks like you're writing: the text is in your language. Is this your message?",askMe:"Looks like your friend's reply: it's not in your language. Is your friend writing?",me:"Yes, it's me",fr:"Yes, my friend",keepMe:"No, it's me",keepFr:"No, it's my friend"},
+  pl:{orig:"oryginał",askFr:"Wygląda na to, że piszesz ty: tekst jest w twoim języku. To twoja wiadomość?",askMe:"Wygląda na odpowiedź znajomego: tekst nie jest w twoim języku. To pisze znajomy?",me:"Tak, to ja",fr:"Tak, znajomy",keepMe:"Nie, to ja",keepFr:"Nie, to znajomy"},
+  de:{orig:"Original",askFr:"Sieht aus, als schreibst du: Der Text ist in deiner Sprache. Ist das deine Nachricht?",askMe:"Sieht nach der Antwort deines Freundes aus: nicht in deiner Sprache. Schreibt dein Freund?",me:"Ja, ich",fr:"Ja, mein Freund",keepMe:"Nein, ich",keepFr:"Nein, mein Freund"},
+  fr:{orig:"original",askFr:"On dirait que c’est toi qui écris : le texte est dans ta langue. C’est ton message ?",askMe:"On dirait la réponse de ton ami : ce n’est pas dans ta langue. C’est ton ami qui écrit ?",me:"Oui, c’est moi",fr:"Oui, mon ami",keepMe:"Non, c’est moi",keepFr:"Non, mon ami"},
+  es:{orig:"original",askFr:"Parece que escribes tú: el texto está en tu idioma. ¿Es tu mensaje?",askMe:"Parece la respuesta de tu amigo: no está en tu idioma. ¿Escribe tu amigo?",me:"Sí, soy yo",fr:"Sí, mi amigo",keepMe:"No, soy yo",keepFr:"No, es mi amigo"}};
+const dx=k=>(DLGX[L]||DLGX.en)[k];
+function dlgTargets(){ const a=[S.tr.to1].concat(S.tr.to2&&S.tr.to2!=="none"&&S.tr.to2!==S.tr.to1?[S.tr.to2]:[]); return a.map(c=>String(c).toUpperCase()).join(" · "); }
+function dlgSide(text){                                 // "me" / "fr" / "" — по буквам: кириллица против латиницы
+  const cyr=(text.match(/[а-яёіїєґўқғүұһ]/gi)||[]).length, lat=(text.match(/[a-zà-ÿā-žḁ-ỿ]/gi)||[]).length;
+  const myCyr=/^(ru|uk|be|bg|sr|kk)$/.test(myLang());
+  if(cyr>=2&&cyr>lat*2) return myCyr?"me":"fr";
+  if(lat>=3&&lat>cyr*2) return myCyr?"fr":"";            // латиница при латинском своём языке — не угадать, не спрашиваю
+  return "";
+}
+function dlgAskHide(){ const a=el("dlgAsk"); if(a) a.hidden=true; }
+function dlgAsk(text){
+  const side=dlgSide(text); if(!side||side===S.dlgWho) return false;
+  const a=el("dlgAsk"); a.classList.toggle("to-fr",side==="fr");
+  el("dlgAskT").textContent=dx(side==="me"?"askFr":"askMe");
+  el("dlgAskY").textContent=dx(side==="me"?"me":"fr");
+  el("dlgAskN").textContent=dx(side==="me"?"keepFr":"keepMe");
+  a.dataset.side=side; a.hidden=false; fbuzz("medium"); return true;
+}
+const DLGB={ru:{goMe:"Перевести другу",goFr:"Перевести мне",copy:"Копировать другу"},
+  en:{goMe:"Translate for friend",goFr:"Translate for me",copy:"Copy for friend"},
+  pl:{goMe:"Przetłumacz znajomemu",goFr:"Przetłumacz mi",copy:"Kopiuj dla znajomego"},
+  de:{goMe:"Für Freund übersetzen",goFr:"Für mich übersetzen",copy:"Für Freund kopieren"},
+  fr:{goMe:"Traduire pour l’ami",goFr:"Traduire pour moi",copy:"Copier pour l’ami"},
+  es:{goMe:"Traducir para amigo",goFr:"Traducir para mí",copy:"Copiar para amigo"}};
+function dlgBar(){                                     // в «Диалоге» нижние кнопки — в цвет того, кто пишет, и с понятной подписью
+  const d=S.trMode==="dlg"&&S.tab==="tr", go=el("trGo"), cp=el("copy"), b=DLGB[L]||DLGB.en;
+  go.textContent=d?b[S.dlgWho==="me"?"goMe":"goFr"]:t("tr_go"); cp.textContent=d?b.copy:t("copy");
+  go.classList.toggle("dlg-me",d&&S.dlgWho==="me"); go.classList.toggle("dlg-fr",d&&S.dlgWho==="fr");
+}
+{ const _st=setTab; setTab=function(tab){ _st(tab); dlgBar(); }; }
+el("dlgAskY").addEventListener("click",()=>{ S.dlgWho=el("dlgAsk").dataset.side; S.dlgForce=true; dlgUI(); dlgSend(); });
+el("dlgAskN").addEventListener("click",()=>{ S.dlgForce=true; dlgAskHide(); dlgSend(); });
+el("trIn").addEventListener("input",()=>{ if(S.trMode==="dlg") dlgAskHide(); });
 el("trModeTr").addEventListener("click",()=>dlgMode("tr"));
 el("trModeDlg").addEventListener("click",()=>dlgMode("dlg"));
 el("dlgMe").addEventListener("click",()=>dlgWho("me"));
