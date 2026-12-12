@@ -6384,6 +6384,33 @@ el("gSecs").addEventListener("click",e=>{
   const b=e.target.closest("[data-gs]"); if(!b||b.dataset.gs===G.sec) return;
   G.sec=b.dataset.gs; G.i=0; guideMark(G.sec); gbuzz("select"); renderGuide(true);
 });
+/* ── клавиатура на телефоне: в Telegram на iPhone нет «Готово» над клавиатурой.
+   Тап мимо поля (не прокрутка) — прячем; после кнопки — тоже прячем, кроме тех, после которых пишут дальше. ── */
+const KB_FIELD='input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,[contenteditable="true"]';
+const KB_KEEP='#trClear,#dlgMe,#dlgFriend,#dlgAskY,#dlgAskN,[data-kb-keep]';
+function kbField(){ const a=document.activeElement; return a&&a.matches&&a.matches(KB_FIELD)?a:null; }
+function kbHide(){ const a=kbField(); if(a) try{ a.blur(); }catch(_){} }
+{ let s=null;
+  document.addEventListener("touchstart",e=>{ const p=e.touches[0]; s=p&&e.touches.length===1?{x:p.clientX,y:p.clientY,t:e.target}:null; },{passive:true,capture:true});
+  document.addEventListener("touchend",e=>{
+    const a=s; s=null; if(!a||!kbField()) return;
+    const p=e.changedTouches[0]; if(!p||Math.abs(p.clientX-a.x)>10||Math.abs(p.clientY-a.y)>10) return;   // это была прокрутка
+    if(!a.t.closest||a.t.closest(KB_FIELD+",label,button,a,[role=button],"+KB_KEEP)) return;                 // кнопки — ниже, после нажатия
+    kbHide();
+  },{passive:true,capture:true});
+  document.addEventListener("mousedown",e=>{                                        // кнопки «пишешь дальше» не забирают фокус у поля
+    if(!kbField()||matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    const k=e.target.closest&&e.target.closest(KB_KEEP+",#trGo"); if(!k||(k.id==="trGo"&&S.trMode!=="dlg")) return;
+    e.preventDefault();
+  },true);
+  document.addEventListener("click",e=>{
+    if(!kbField()||matchMedia("(hover:hover) and (pointer:fine)").matches) return;   // на компьютере фокус не трогаем
+    const t=e.target; if(!t.closest||!t.closest("button,a,[role=button]")||t.closest(KB_FIELD+","+KB_KEEP)) return;
+    if(t.closest("#trGo")&&S.trMode==="dlg") return;                                 // «Диалог»: как в мессенджере — пишешь дальше
+    setTimeout(kbHide,0);
+  });
+}
+
 /* ── меню разделов ☰ — выезжает слева под шапкой; вкладки в ряд спрятаны, но живы (по ним и переключаем) ── */
 let navOn=false;
 function navIsOpen(){ return navOn; }
