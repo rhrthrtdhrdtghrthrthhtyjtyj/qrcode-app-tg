@@ -1484,7 +1484,7 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
   letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .trp-mode button[aria-pressed=true]{background:var(--safelight);color:#1A1109;font-weight:700}
 /* линия между «Перевод / Диалог» и полем «Текст» — чтобы не путались */
-.trp-sep{display:block;flex:0 0 auto;height:1px;margin:4px 0 2px;background:var(--edge)}
+.trp-sep{display:block;flex:0 0 auto;height:1px;margin:0;background:var(--edge)}
 .dlg{display:flex;flex-direction:column;gap:10px}
 .dlg[hidden]{display:none}
 .dlg-clr{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0 10px}
@@ -1785,11 +1785,13 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
 label[for="vdFile"]{display:none!important}
 /* «С фото» — в нижнем левом углу поля «Текст», подальше от × */
 .trp-in{position:relative}
-.trp-in textarea{display:block;padding-bottom:58px}
-.trp-in .trp-photo{position:absolute;left:10px;bottom:10px;margin:0;min-height:34px;background:#191211;z-index:1}
+.trp-in textarea{display:block;padding-bottom:46px}
+/* «Перевод»: поле той же высоты, что было до кнопки внутри, — экран без прокрутки */
+.trp:not(.dlgmode) .trp-in textarea{height:122px}
+.trp-in .trp-photo{position:absolute;left:8px;bottom:8px;margin:0;min-height:30px;background:#191211;z-index:1}
 .trp-in .trp-photo+.trp-photo{left:auto;margin-left:6px}
 .trp-lbl #trClear{margin-left:auto}
-.trp.dlgmode .trp-in textarea{min-height:92px;padding-bottom:54px}
+.trp.dlgmode .trp-in textarea{min-height:92px}
 /* «Диалог»: блок переписки не сжимается меньше своих кнопок — иначе «Я пишу / Ответ друга» налезают на поле.
    Переписка не ниже 170px (видно пару сообщений); не хватает места — страница прокручивается */
 .trp.dlgmode .dlg{min-height:270px}
