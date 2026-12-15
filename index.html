@@ -1781,6 +1781,13 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
 .trp-photo+.trp-photo{margin-left:6px}
 /* «Перевод видео» временно выключен — вернуть: убрать строку ниже и GUIDE_HIDE в инструкции */
 label[for="vdFile"]{display:none!important}
+/* «С фото» — в нижнем левом углу поля «Текст», подальше от × */
+.trp-in{position:relative}
+.trp-in textarea{display:block;padding-bottom:58px}
+.trp-in .trp-photo{position:absolute;left:10px;bottom:10px;margin:0;min-height:34px;background:#191211;z-index:1}
+.trp-in .trp-photo+.trp-photo{left:auto;margin-left:6px}
+.trp-lbl #trClear{margin-left:auto}
+.trp.dlgmode .trp-in textarea{min-height:108px}
 /* маленькие «?» у функций — снизу одна инструкция только про эту кнопку */
 .ghint{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;margin-left:6px;
   box-sizing:border-box;border:1px solid var(--safelight);border-radius:50%;background:#191211;color:var(--safelight);
@@ -2004,11 +2011,11 @@ body{background:
         <div><button type="button" class="y" id="dlgAskY"></button><button type="button" id="dlgAskN"></button></div></div>
     </div>
     <div class="trp-lbl"><span data-t="tr_src"></span>
-      <label class="trp-photo" for="ocFile" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span data-t="oc_btn"></span></label><label class="trp-photo" for="vdFile" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="1"></rect><path d="m16 10 5-3v10l-5-3"></path></svg><span data-t="vd_btn"></span></label>
       <button class="trp-x" id="trClear" aria-label="Clear">×</button></div>
     <input type="file" id="ocFile" accept="image/*" hidden>
     <input type="file" id="vdFile" accept="video/*" hidden>
-    <textarea id="trIn" rows="4" data-t-ph="tr_ph"></textarea>
+    <div class="trp-in"><textarea id="trIn" rows="4" data-t-ph="tr_ph"></textarea>
+      <label class="trp-photo" for="ocFile" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span data-t="oc_btn"></span></label><label class="trp-photo" for="vdFile" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="1"></rect><path d="m16 10 5-3v10l-5-3"></path></svg><span data-t="vd_btn"></span></label></div>
     <div class="trp-tools">
       <button class="trp-chip wide" id="trOrig" aria-pressed="false" data-t="tr_orig"></button>
       <span class="trp-gap" aria-hidden="true"></span>
