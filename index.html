@@ -1789,7 +1789,11 @@ label[for="vdFile"]{display:none!important}
 .trp-in .trp-photo{position:absolute;left:10px;bottom:10px;margin:0;min-height:34px;background:#191211;z-index:1}
 .trp-in .trp-photo+.trp-photo{left:auto;margin-left:6px}
 .trp-lbl #trClear{margin-left:auto}
-.trp.dlgmode .trp-in textarea{min-height:108px}
+.trp.dlgmode .trp-in textarea{min-height:92px;padding-bottom:54px}
+/* «Диалог»: блок переписки не сжимается меньше своих кнопок — иначе «Я пишу / Ответ друга» налезают на поле.
+   Не хватает места — переписка становится ниже, а если и этого мало, страница прокручивается */
+.trp.dlgmode .dlg{min-height:160px}
+.trp.dlgmode .dlg-log{min-height:56px}
 /* маленькие «?» у функций — снизу одна инструкция только про эту кнопку */
 .ghint{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;margin-left:6px;
   box-sizing:border-box;border:1px solid var(--safelight);border-radius:50%;background:#191211;color:var(--safelight);
