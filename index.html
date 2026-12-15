@@ -1483,6 +1483,8 @@ select,input[type=text]{width:100%;min-height:48px;background:#191211;color:var(
 .trp-mode button{min-height:38px;padding:0 16px;border:0;background:#191211;color:var(--muted);font:11px var(--ui);
   letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .trp-mode button[aria-pressed=true]{background:var(--safelight);color:#1A1109;font-weight:700}
+/* линия между «Перевод / Диалог» и полем «Текст» — чтобы не путались */
+.trp-sep{display:block;flex:0 0 auto;height:1px;margin:4px 0 2px;background:var(--edge)}
 .dlg{display:flex;flex-direction:column;gap:10px}
 .dlg[hidden]{display:none}
 .dlg-clr{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0 10px}
@@ -1999,6 +2001,7 @@ body{background:
       <button type="button" id="trModeTr" aria-pressed="true" data-t="dlg_tab_tr"></button>
       <button type="button" id="trModeDlg" aria-pressed="false" data-t="dlg_tab"></button>
     </div>
+    <i class="trp-sep" aria-hidden="true"></i>
     <div class="dlg" id="trDlg" hidden>
       <div class="trp-lbl"><span data-t="dlg_title"></span>
         <button type="button" class="trp-x dlg-clr" id="dlgClear" data-t="dlg_clear"></button></div>
