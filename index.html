@@ -109,6 +109,32 @@ body{background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:15
 /* вкладка «Перевод» */
 .trp{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
 .trp[hidden]{display:none}
+
+/* перевод: круглая кнопка-меню в правом нижнем углу (как плавающая панель у Google) */
+.trfab{position:relative;flex:0 0 0;height:0;z-index:6}
+.trfab[hidden]{display:none}
+.trfab-btn{position:absolute;right:14px;bottom:12px;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--edge);background:#2A201B;color:var(--paper);display:flex;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.55);transition:transform .15s,background .15s}
+.trfab-btn svg{width:24px;height:24px}
+.trfab-btn:active{transform:scale(.94)}
+.trfab-btn[aria-expanded=true]{background:var(--safelight);border-color:var(--safelight);color:#1A1109}
+.trfab-menu{position:absolute;right:14px;bottom:74px;min-width:212px;padding:6px;border-radius:14px;
+  background:var(--tray);border:1px solid var(--edge);box-shadow:0 10px 28px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;gap:2px;transform-origin:100% 100%;animation:trfabIn .14s ease-out}
+.trfab-menu[hidden]{display:none}
+.trfab-menu button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;
+  border-radius:9px;background:transparent;color:var(--paper);font-family:var(--ui);font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer}
+.trfab-menu button svg{flex:0 0 auto;width:20px;height:20px;color:var(--muted)}
+.trfab-menu button:active{background:#191211}
+.trfab-menu button:disabled{opacity:.4}
+.trfab-menu .hot svg{color:#E0674B}
+.trfab-menu .amb{color:var(--safelight)}
+.trfab-menu .amb svg{color:var(--safelight)}
+@keyframes trfabIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .trfab-menu{animation:none} }
+#trPane{padding-bottom:64px}
 .trp-lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;
   letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .trp-eng{letter-spacing:.04em;text-transform:none;text-align:right}
@@ -2015,6 +2041,17 @@ body{background:
   </div>
 </div>
 
+<div class="trfab" id="trFab" hidden>
+  <div class="trfab-menu" id="trFabMenu" role="menu" hidden>
+    <button type="button" role="menuitem" data-fab="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="2"></rect><path d="M7 8h.01M11 8h.01M15 8h.01M7 11.5h10"></path><path d="m9 18 3 3 3-3"></path></svg><span data-t="tr_fab_kbd"></span></button>
+    <button type="button" role="menuitem" data-fab="paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"></rect><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"></path></svg><span></span></button>
+    <button type="button" role="menuitem" data-fab="go" class="hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M10 5c-1 4-3.5 7-6 8.5M6 9c1.2 2 3 3.5 5 4.5"></path><path d="m12 20 4-9 4 9M13.5 17h5"></path></svg><span></span></button>
+    <button type="button" role="menuitem" data-fab="copy" class="amb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span></span></button>
+    <button type="button" role="menuitem" data-fab="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg><span data-t="tr_fab_clear"></span></button>
+  </div>
+  <button type="button" class="trfab-btn" id="trFabBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="trFabMenu" data-t-al="tr_fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor"></circle></svg></button>
+</div>
+
 <div class="bar">
   <button id="paste" class="hot" data-t="paste"></button>
   <button id="trPaste" hidden data-t="tr_paste"></button>
@@ -2515,6 +2552,7 @@ ru:{
   ready:"пришли фото — вырежу человека и переведу в символы",
   tab_cut:"Вырезать", tab_art:"Символы", tab_qr:"QR-код", tab_tr:"Перевод",
   tr_paste:"Вставить", tr_go:"Перевести",
+  tr_fab_kbd:"Скрыть клавиатуру", tr_fab_clear:"Очистить", tr_fab:"Меню",
   tr_src:"Текст", tr_res:"Перевод · нажми, чтобы скопировать",
   tr_ph:"Напиши или вставь текст — переведу сам",
   tr_empty:"здесь появится перевод",
@@ -2743,6 +2781,7 @@ en:{
   ready:"send a photo — I will cut out the person and turn it into characters",
   tab_cut:"Cut out", tab_art:"Characters", tab_qr:"QR code", tab_tr:"Translate",
   tr_paste:"Paste", tr_go:"Translate",
+  tr_fab_kbd:"Hide keyboard", tr_fab_clear:"Clear", tr_fab:"Menu",
   tr_src:"Text", tr_res:"Translation · tap to copy",
   tr_ph:"Type or paste text — I translate as you go",
   tr_empty:"the translation appears here",
@@ -2970,6 +3009,7 @@ pl:{
   ready:"wyślij zdjęcie — wytnę osobę i zamienię ją w znaki",
   tab_cut:"Wytnij", tab_art:"Znaki", tab_qr:"Kod QR", tab_tr:"Tłumacz",
   tr_paste:"Wklej", tr_go:"Przetłumacz",
+  tr_fab_kbd:"Schowaj klawiaturę", tr_fab_clear:"Wyczyść", tr_fab:"Menu",
   tr_src:"Tekst", tr_res:"Tłumaczenie · dotknij, aby skopiować",
   tr_ph:"Napisz lub wklej tekst — przetłumaczę od razu",
   tr_empty:"tu pojawi się tłumaczenie",
@@ -3200,6 +3240,7 @@ de:{
   ready:"schick ein Foto — ich stelle die Person frei und verwandle sie in Zeichen",
   tab_cut:"Freistellen", tab_art:"Zeichen", tab_qr:"QR-Code", tab_tr:"Übersetzen",
   tr_paste:"Einfügen", tr_go:"Übersetzen",
+  tr_fab_kbd:"Tastatur ausblenden", tr_fab_clear:"Leeren", tr_fab:"Menü",
   tr_src:"Text", tr_res:"Übersetzung · tippen zum Kopieren",
   tr_ph:"Text schreiben oder einfügen — ich übersetze sofort",
   tr_empty:"hier erscheint die Übersetzung",
@@ -3431,6 +3472,7 @@ fr:{
   ready:"envoie une photo — je détoure la personne et la transforme en caractères",
   tab_cut:"Détourer", tab_art:"Caractères", tab_qr:"Code QR", tab_tr:"Traduire",
   tr_paste:"Coller", tr_go:"Traduire",
+  tr_fab_kbd:"Masquer le clavier", tr_fab_clear:"Effacer", tr_fab:"Menu",
   tr_src:"Texte", tr_res:"Traduction · touche pour copier",
   tr_ph:"Écris ou colle un texte — je traduis tout de suite",
   tr_empty:"la traduction apparaîtra ici",
@@ -3662,6 +3704,7 @@ es:{
   ready:"envía una foto — recorto a la persona y la convierto en caracteres",
   tab_cut:"Recortar", tab_art:"Caracteres", tab_qr:"Código QR", tab_tr:"Traducir",
   tr_paste:"Pegar", tr_go:"Traducir",
+  tr_fab_kbd:"Ocultar teclado", tr_fab_clear:"Borrar", tr_fab:"Menú",
   tr_src:"Texto", tr_res:"Traducción · toca para copiar",
   tr_ph:"Escribe o pega un texto — traduzco al momento",
   tr_empty:"aquí aparecerá la traducción",
@@ -4407,6 +4450,7 @@ function setTab(tab){
   hideAsk(); closeSaveMenu();
   el("board").hidden = tab==="tr";
   el("trPane").hidden = tab!=="tr";
+  el("trFab").hidden = tab!=="tr"; if(tab!=="tr") fabClose();
   if(tab!=="qr") el("tkBar").hidden=true;
   el("stage").classList.toggle("col", tab==="qr");
   el("stage").classList.toggle("fill", tab==="tr"&&S.trMode==="dlg");
@@ -5474,6 +5518,31 @@ el("trOrig").addEventListener("click",()=>{
   S.tr.orig=S.tr.orig==="1"?"0":"1"; saveTr(); syncTrChips(); composeTr();
 });
 el("tabTr").addEventListener("click",()=>setTab("tr"));
+
+/* круглая кнопка-меню: нажатия не забирают фокус у поля, чтобы клавиатура не прыгала */
+const fabMenu=el("trFabMenu"), fabBtn=el("trFabBtn");
+function fabClose(){ fabMenu.hidden=true; fabBtn.setAttribute("aria-expanded","false"); }
+function fabOpen(){
+  const lbl=(k,src)=>{ fabMenu.querySelector('[data-fab="'+k+'"] span').textContent=el(src).textContent; };
+  lbl("paste","trPaste"); lbl("go","trGo"); lbl("copy","copy");
+  fabMenu.querySelector('[data-fab="copy"]').disabled=el("copy").disabled;
+  fabMenu.querySelector('[data-fab="kbd"]').disabled=document.activeElement!==el("trIn");
+  fabMenu.querySelector('[data-fab="clear"]').disabled=!el("trIn").value;
+  fabMenu.hidden=false; fabBtn.setAttribute("aria-expanded","true");
+}
+["pointerdown","mousedown"].forEach(ev=>el("trFab").addEventListener(ev,e=>e.preventDefault()));
+fabBtn.addEventListener("click",()=>{ fabMenu.hidden?fabOpen():fabClose(); });
+fabMenu.addEventListener("click",e=>{
+  const b=e.target.closest("[data-fab]"); if(!b||b.disabled) return;
+  const k=b.dataset.fab; fabClose();
+  if(k==="kbd"){ el("trIn").blur(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); }
+  else if(k==="paste") el("trPaste").click();
+  else if(k==="go") el("trGo").click();
+  else if(k==="copy") el("copy").click();
+  else if(k==="clear") el("trClear").click();
+});
+document.addEventListener("pointerdown",e=>{ if(!fabMenu.hidden && !el("trFab").contains(e.target)) fabClose(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!fabMenu.hidden){ fabClose(); fabBtn.focus(); } });
 
 /* ══════════════════════ настройки ══════════════════════ */
 const sheet=el("sheet"),scrim=el("scrim");
