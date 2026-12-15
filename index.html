@@ -1960,9 +1960,9 @@ body{background:
   </div>
   <div class="status" id="status"></div>
   <div class="tabs" role="tablist">
-    <button id="tabCut" role="tab" aria-selected="true" data-t="tab_cut"></button>
+    <button id="tabCut" role="tab" aria-selected="false" data-t="tab_cut"></button>
     <button id="tabArt" role="tab" aria-selected="false" data-t="tab_art"></button>
-    <button id="tabQr" role="tab" aria-selected="false" data-t="tab_qr"></button>
+    <button id="tabQr" role="tab" aria-selected="true" data-t="tab_qr"></button>
     <button id="tabTr" role="tab" aria-selected="false" data-t="tab_tr"></button>
   </div>
   <button type="button" class="navcur" id="navCur" aria-expanded="false" aria-controls="navDr"><span class="nci"></span><b></b><em></em><span class="ncd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
@@ -3941,7 +3941,7 @@ const el=id=>document.getElementById(id);
 
 /* ══════════════════════ состояние ══════════════════════ */
 const S={
-  tab:"cut", img:null, name:"", isSample:true,
+  tab:"qr", img:null, name:"", isSample:true,
   mask:null, mw:0, mh:0, share:0,
   bg:"none", soft:2, edge:0, srcData:null,
   tool:"none", tol:32, brush:28, hist:[],
@@ -8536,8 +8536,8 @@ vdV().addEventListener("timeupdate",vdShowSub); vdV().addEventListener("seeked",
 addEventListener("resize",()=>{ if(!el("vdView").hidden) vdFit(); });
 
 applyLang();
-setTab("cut");
-say("ready");
+setTab("qr");                         // при запуске сразу QR-код
+if(!S.qr&&!S.bars) say("qr_empty");
 
 /* ══════════════════════ Telegram Mini App ══════════════════════ */
 (function(){
@@ -8556,7 +8556,7 @@ say("ready");
   syncH(); tg.onEvent("viewportChanged", syncH);
   const back=tg.BackButton;
   window.__tgSync=()=>{
-    try{ (viewerOpen()||guideIsOpen()||tkIsOpen()||f2IsOpen()||navIsOpen()||S.tab!=="cut") ? back.show() : back.hide(); }catch(e){}
+    try{ (viewerOpen()||guideIsOpen()||tkIsOpen()||f2IsOpen()||navIsOpen()||S.tab!=="qr") ? back.show() : back.hide(); }catch(e){}
   };
   try{ back.onClick(()=>{
     if(viewerOpen()){ el("vclose").click(); return; }       // картинка — самая верхняя
@@ -8565,7 +8565,7 @@ say("ready");
     if(tkIsOpen()){ tkClose(); return; }
     if(guideIsOpen()){ closeGuide(); return; }
     if(!el("saveMenu").hidden){ closeSaveMenu(); return; }
-    setTab("cut");
+    setTab("qr");                                          // «Назад» ведёт на главный раздел — QR
   }); }catch(e){}
   window.__tgSync();
   const ch=document.querySelector("a.tgl[href*='t.me/']");   // только ссылка на канал
