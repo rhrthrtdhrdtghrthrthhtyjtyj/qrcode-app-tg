@@ -119,7 +119,8 @@ body{background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:15
 .trfab.on .trfab-btn{display:flex}
 .trfab-btn svg{width:26px;height:26px}
 .trfab-btn:active{transform:scale(.94);background:var(--safelight);border-color:var(--safelight);color:#1A1109}
-#trPane{padding-bottom:64px}
+/* место под круглую кнопку — только пока открыта клавиатура; без неё «Перевод» помещается на экран без прокрутки */
+body:has(#trFab.on) #trPane{padding-bottom:64px}
 .trp-lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;
   letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .trp-eng{letter-spacing:.04em;text-transform:none;text-align:right}
